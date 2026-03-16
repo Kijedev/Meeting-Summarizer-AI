@@ -120,6 +120,20 @@ export function RecordingModal({
       }
 
       const { Audio } = await import("expo-av");
+
+      // Always request permission before recording — this prompts the user if not yet granted
+      const { status } = await Audio.requestPermissionsAsync();
+      if (status !== "granted") {
+        setHasPermission(false);
+        Alert.alert(
+          "Microphone Permission Required",
+          "Please grant microphone access to record your meeting.",
+          [{ text: "OK" }]
+        );
+        return;
+      }
+      setHasPermission(true);
+
       await Audio.setAudioModeAsync({
         allowsRecordingIOS: true,
         playsInSilentModeIOS: true,
