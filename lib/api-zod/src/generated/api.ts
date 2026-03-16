@@ -14,3 +14,141 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Get all meetings
+ */
+export const GetMeetingsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  scheduledAt: zod.date(),
+  duration: zod.number().describe("Duration in minutes"),
+  participants: zod.string().describe("Comma-separated list of participants"),
+  transcript: zod.string().nullish(),
+  summary: zod.string().nullish(),
+  keyPoints: zod.string().nullish(),
+  actionItems: zod.string().nullish(),
+  language: zod.string().nullish(),
+  status: zod.enum(["scheduled", "recording", "transcribed", "summarized"]),
+  audioPath: zod.string().nullish(),
+  createdAt: zod.date(),
+  updatedAt: zod.date(),
+});
+export const GetMeetingsResponse = zod.array(GetMeetingsResponseItem);
+
+/**
+ * @summary Create a meeting
+ */
+export const CreateMeetingBody = zod.object({
+  title: zod.string(),
+  scheduledAt: zod.date(),
+  duration: zod.number(),
+  participants: zod.string(),
+  language: zod.string().optional(),
+});
+
+/**
+ * @summary Get a meeting by ID
+ */
+export const GetMeetingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetMeetingResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  scheduledAt: zod.date(),
+  duration: zod.number().describe("Duration in minutes"),
+  participants: zod.string().describe("Comma-separated list of participants"),
+  transcript: zod.string().nullish(),
+  summary: zod.string().nullish(),
+  keyPoints: zod.string().nullish(),
+  actionItems: zod.string().nullish(),
+  language: zod.string().nullish(),
+  status: zod.enum(["scheduled", "recording", "transcribed", "summarized"]),
+  audioPath: zod.string().nullish(),
+  createdAt: zod.date(),
+  updatedAt: zod.date(),
+});
+
+/**
+ * @summary Update a meeting
+ */
+export const UpdateMeetingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateMeetingBody = zod.object({
+  title: zod.string().optional(),
+  scheduledAt: zod.date().optional(),
+  duration: zod.number().optional(),
+  participants: zod.string().optional(),
+  transcript: zod.string().optional(),
+  summary: zod.string().optional(),
+  keyPoints: zod.string().optional(),
+  actionItems: zod.string().optional(),
+  language: zod.string().optional(),
+  status: zod
+    .enum(["scheduled", "recording", "transcribed", "summarized"])
+    .optional(),
+  audioPath: zod.string().optional(),
+});
+
+export const UpdateMeetingResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  scheduledAt: zod.date(),
+  duration: zod.number().describe("Duration in minutes"),
+  participants: zod.string().describe("Comma-separated list of participants"),
+  transcript: zod.string().nullish(),
+  summary: zod.string().nullish(),
+  keyPoints: zod.string().nullish(),
+  actionItems: zod.string().nullish(),
+  language: zod.string().nullish(),
+  status: zod.enum(["scheduled", "recording", "transcribed", "summarized"]),
+  audioPath: zod.string().nullish(),
+  createdAt: zod.date(),
+  updatedAt: zod.date(),
+});
+
+/**
+ * @summary Delete a meeting
+ */
+export const DeleteMeetingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteMeetingResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary Transcribe and summarize meeting audio
+ */
+export const TranscribeMeetingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const TranscribeMeetingResponse = zod.object({
+  transcript: zod.string(),
+  summary: zod.string(),
+  keyPoints: zod.string(),
+  actionItems: zod.string(),
+  language: zod.string(),
+  meeting: zod.object({
+    id: zod.number(),
+    title: zod.string(),
+    scheduledAt: zod.date(),
+    duration: zod.number().describe("Duration in minutes"),
+    participants: zod.string().describe("Comma-separated list of participants"),
+    transcript: zod.string().nullish(),
+    summary: zod.string().nullish(),
+    keyPoints: zod.string().nullish(),
+    actionItems: zod.string().nullish(),
+    language: zod.string().nullish(),
+    status: zod.enum(["scheduled", "recording", "transcribed", "summarized"]),
+    audioPath: zod.string().nullish(),
+    createdAt: zod.date(),
+    updatedAt: zod.date(),
+  }),
+});

@@ -8,3 +8,76 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type MeetingStatus = (typeof MeetingStatus)[keyof typeof MeetingStatus];
+
+export const MeetingStatus = {
+  scheduled: "scheduled",
+  recording: "recording",
+  transcribed: "transcribed",
+  summarized: "summarized",
+} as const;
+
+export interface Meeting {
+  id: number;
+  title: string;
+  scheduledAt: string;
+  /** Duration in minutes */
+  duration: number;
+  /** Comma-separated list of participants */
+  participants: string;
+  transcript?: string | null;
+  summary?: string | null;
+  keyPoints?: string | null;
+  actionItems?: string | null;
+  language?: string | null;
+  status: MeetingStatus;
+  audioPath?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateMeetingBody {
+  title: string;
+  scheduledAt: string;
+  duration: number;
+  participants: string;
+  language?: string;
+}
+
+export type UpdateMeetingBodyStatus =
+  (typeof UpdateMeetingBodyStatus)[keyof typeof UpdateMeetingBodyStatus];
+
+export const UpdateMeetingBodyStatus = {
+  scheduled: "scheduled",
+  recording: "recording",
+  transcribed: "transcribed",
+  summarized: "summarized",
+} as const;
+
+export interface UpdateMeetingBody {
+  title?: string;
+  scheduledAt?: string;
+  duration?: number;
+  participants?: string;
+  transcript?: string;
+  summary?: string;
+  keyPoints?: string;
+  actionItems?: string;
+  language?: string;
+  status?: UpdateMeetingBodyStatus;
+  audioPath?: string;
+}
+
+export interface TranscriptionResult {
+  transcript: string;
+  summary: string;
+  keyPoints: string;
+  actionItems: string;
+  language: string;
+  meeting: Meeting;
+}
+
+export type DeleteMeeting200 = {
+  success: boolean;
+};

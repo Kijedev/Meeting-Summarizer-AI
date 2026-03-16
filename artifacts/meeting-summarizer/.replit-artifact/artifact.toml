@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "AI Meeting Summarizer"
+version = "1.0.0"
+id = "artifacts/meeting-summarizer"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+localPort = 24117
+name = "expo"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/meeting-summarizer run dev"
+
+[services.env]
+PORT = "24117"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/meeting-summarizer", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/meeting-summarizer", "run", "serve"]

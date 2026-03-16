@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: meetings
+    description: Meeting operations
+  - name: transcription
+    description: Audio transcription and AI summary operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,122 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /meetings:
+    get:
+      operationId: getMeetings
+      tags: [meetings]
+      summary: Get all meetings
+      responses:
+        "200":
+          description: List of meetings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Meeting"
+    post:
+      operationId: createMeeting
+      tags: [meetings]
+      summary: Create a meeting
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMeetingBody"
+      responses:
+        "201":
+          description: Meeting created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meeting"
+  /meetings/{id}:
+    get:
+      operationId: getMeeting
+      tags: [meetings]
+      summary: Get a meeting by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Meeting details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meeting"
+        "404":
+          description: Meeting not found
+    put:
+      operationId: updateMeeting
+      tags: [meetings]
+      summary: Update a meeting
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMeetingBody"
+      responses:
+        "200":
+          description: Meeting updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meeting"
+    delete:
+      operationId: deleteMeeting
+      tags: [meetings]
+      summary: Delete a meeting
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Meeting deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+  /meetings/{id}/transcribe:
+    post:
+      operationId: transcribeMeeting
+      tags: [transcription]
+      summary: Transcribe and summarize meeting audio
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Transcription and summary result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscriptionResult"
+        "404":
+          description: Meeting not found
 components:
   schemas:
     HealthStatus:
@@ -33,4 +152,123 @@ components:
           type: string
       required:
         - status
-
+    Meeting:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+          description: Duration in minutes
+        participants:
+          type: string
+          description: Comma-separated list of participants
+        transcript:
+          type: string
+          nullable: true
+        summary:
+          type: string
+          nullable: true
+        keyPoints:
+          type: string
+          nullable: true
+        actionItems:
+          type: string
+          nullable: true
+        language:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [scheduled, recording, transcribed, summarized]
+        audioPath:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - scheduledAt
+        - duration
+        - participants
+        - status
+        - createdAt
+        - updatedAt
+    CreateMeetingBody:
+      type: object
+      properties:
+        title:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+        participants:
+          type: string
+        language:
+          type: string
+      required:
+        - title
+        - scheduledAt
+        - duration
+        - participants
+    UpdateMeetingBody:
+      type: object
+      properties:
+        title:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+        participants:
+          type: string
+        transcript:
+          type: string
+        summary:
+          type: string
+        keyPoints:
+          type: string
+        actionItems:
+          type: string
+        language:
+          type: string
+        status:
+          type: string
+          enum: [scheduled, recording, transcribed, summarized]
+        audioPath:
+          type: string
+    TranscriptionResult:
+      type: object
+      properties:
+        transcript:
+          type: string
+        summary:
+          type: string
+        keyPoints:
+          type: string
+        actionItems:
+          type: string
+        language:
+          type: string
+        meeting:
+          $ref: "#/components/schemas/Meeting"
+      required:
+        - transcript
+        - summary
+        - keyPoints
+        - actionItems
+        - language
+        - meeting

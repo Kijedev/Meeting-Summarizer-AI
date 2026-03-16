@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "MeetingAI",
+    "slug": "meeting-summarizer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "meeting-summarizer",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0F"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "MeetingAI needs microphone access to record your meeting audio for transcription and summarization.",
+        "NSCalendarsUsageDescription": "MeetingAI needs calendar access to sync your upcoming meetings and import them automatically.",
+        "NSCalendarsFullAccessUsageDescription": "MeetingAI needs calendar access to sync your upcoming meetings and import them automatically."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CALENDAR"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Allow MeetingAI to access your calendar to sync meetings."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow MeetingAI to record your meeting audio for transcription."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
